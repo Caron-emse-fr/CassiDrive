@@ -1,0 +1,18 @@
+services:
+  nas-web:
+    build: ./app
+    container_name: mon-nas-ui
+    ports:
+      - "8080:8080"
+    environment:
+      - STORAGE_DIR=/data
+      - PREVIEW_CACHE_DIR=/tmp/nas-previews
+    volumes:
+      - ./data:/data
+      - ./app:/app
+      - nas-previews:/tmp/nas-previews
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080", "--reload"]
+    restart: unless-stopped
+
+volumes:
+  nas-previews:

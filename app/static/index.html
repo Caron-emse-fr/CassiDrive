@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CassiDrive — NAS</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="topScrollZone" class="top-scroll-zone" aria-hidden="true"></div>
+
+  <header>
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">☁️</span>
+      <span class="brand-text">CassiDrive</span>
+    </div>
+    <nav class="breadcrumbs" id="breadcrumbs"></nav>
+    <button class="btn secondary" id="themeToggle" aria-label="Changer de thème">🌙 Sombre</button>
+    <button class="btn secondary" id="mkdirBtn">📁 + Dossier</button>
+    <label class="btn" for="fileInput">⬆️ + Importer</label>
+    <input type="file" id="fileInput" multiple />
+  </header>
+
+  <main id="dropzone">
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <dialog id="infoDialog">
+    <h3>Informations du fichier</h3>
+    <dl id="infoList"></dl>
+    <button class="btn secondary" id="closeInfo">Fermer</button>
+  </dialog>
+
+  <dialog id="mediaDialog" class="media-dialog">
+    <div class="media-header">
+      <span id="mediaTitle"></span>
+      <button class="btn secondary" id="closeMedia">✕</button>
+    </div>
+    <div id="mediaContent" class="media-content"></div>
+  </dialog>
+
+  <dialog id="moveDialog" class="move-dialog">
+    <h3>Déplacer vers…</h3>
+    <p id="moveSourceLabel" class="muted"></p>
+    <div id="moveFolderList" class="move-list"></div>
+    <div class="dialog-actions">
+      <button class="btn secondary" id="cancelMove">Annuler</button>
+    </div>
+  </dialog>
+
+    <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

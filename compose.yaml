@@ -1,0 +1,16 @@
+services:
+  nas-web:
+    build: ./app
+    container_name: mon-nas-ui
+    ports:
+      - "8080:8080"
+    environment:
+      - STORAGE_DIR=/data
+      - PREVIEW_CACHE_DIR=/tmp/nas-previews
+    volumes:
+      - ./data:/data
+      - nas-previews:/tmp/nas-previews
+    restart: unless-stopped
+
+volumes:
+  nas-previews:
