@@ -9,13 +9,13 @@ import {
 import { attachFolderDropTargets, initDragAndDrop } from "./dnd.js";
 import { initMoveModalEvents, openMoveDialog } from "./move-modal.js";
 import { dom, state } from "./state.js";
-import { buildThumb, fmtSize } from "./thumbs.js";
+import { buildThumb, fmtSize, getTypeEmoji, stripExtension } from "./thumbs.js";
 import { initViewerEvents, openItem } from "./viewer.js";
 
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem("theme", theme);
-  dom.themeToggle.textContent = theme === "dark" ? "☀️ Clair" : "🌙 Sombre";
+  dom.themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
 }
 
 function initTheme() {
@@ -52,7 +52,7 @@ function renderBreadcrumbs() {
   dom.breadcrumbs.innerHTML = "";
 
   const rootBtn = document.createElement("button");
-  rootBtn.textContent = "🏠 CassiDrive";
+  rootBtn.textContent = "🏠 Home";
   rootBtn.onclick = () => {
     state.currentPath = "";
     loadFiles();
@@ -106,9 +106,12 @@ async function loadFiles() {
     const header = document.createElement("div");
     header.className = "card-header";
 
+    const displayName = item.is_dir ? item.name : stripExtension(item.name);
+    const emoji = getTypeEmoji(item);
+
     const title = document.createElement("div");
     title.className = `card-title ${item.is_dir ? "dir" : ""}`;
-    title.textContent = item.name;
+    title.textContent = `${emoji} ${displayName}`;
     title.title = item.name;
     title.onclick = () => openItem(item, (dirPath) => {
       state.currentPath = dirPath;
@@ -157,16 +160,47 @@ async function loadFiles() {
     const delBtn = document.createElement("button");
     delBtn.className = "danger";
     delBtn.textContent = "Supprimer";
-    delBtn.onclick = async () => {
+    function closeDeleteDialog() {
+  state.pendingDeleteItem = null;
+  if (dom.deleteDialog.open) dom.deleteDialog.close();
+}
+
+function openDeleteDialog(item) {
+  state.pendingDeleteItem = item;
+  const label = item.is_dir ? "le dossier" : "le fichier";
+  dom.deleteMessage.innerHTML = `Supprimer ${label} <strong>"${item.name}"</strong> ?`;
+  dom.deleteHint.textContent = item.is_dir
+    ? "Tout le contenu de ce dossier sera supprimé définitivement."
+    : "Cette action est irréversible.";
+  dom.deleteDialog.showModal();
+}
+
+dom.cancelDelete.onclick = closeDeleteDialog;
+
+dom.deleteDialog.addEventListener("click", (e) => {
+  if (e.target === dom.deleteDialog) closeDeleteDialog();
+});
+
+dom.confirmDelete.onclick = async () => {
+  const item = state.pendingDeleteItem;
+  if (!item) return;
+
+  dom.confirmDelete.disabled = true;
+  try {
+    await deleteItemApi(item.path);
+    closeDeleteDialog();
+    await loadFiles();
+  } catch (err) {
+    alert(err.message);
+  } finally {
+    dom.confirmDelete.disabled = false;
+  }
+};
+    delBtn.onclick = () => {
       menu.classList.remove("open");
-      if (!confirm(`Supprimer "${item.name}" ?`)) return;
-      try {
-        await deleteItemApi(item.path);
-        await loadFiles();
-      } catch (err) {
-        alert(err.message);
-      }
+      openDeleteDialog(item);
     };
+
     menu.appendChild(delBtn);
 
     menuBtn.onclick = (e) => {
@@ -205,16 +239,35 @@ document.addEventListener("click", () => {
 
 dom.closeInfo.onclick = () => dom.infoDialog.close();
 
-dom.mkdirBtn.onclick = async () => {
-  const name = prompt("Nom du nouveau dossier :");
+function closeMkdirDialog() {
+  dom.mkdirForm.reset();
+  if (dom.mkdirDialog.open) dom.mkdirDialog.close();
+}
+
+dom.mkdirBtn.onclick = () => {
+  dom.mkdirInput.value = "";
+  dom.mkdirDialog.showModal();
+  dom.mkdirInput.focus();
+};
+
+dom.cancelMkdir.onclick = closeMkdirDialog;
+
+dom.mkdirDialog.addEventListener("click", (e) => {
+  if (e.target === dom.mkdirDialog) closeMkdirDialog();
+});
+
+dom.mkdirForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = dom.mkdirInput.value.trim();
   if (!name) return;
   try {
     await createFolder(state.currentPath, name);
+    closeMkdirDialog();
     await loadFiles();
   } catch (err) {
     alert(err.message);
   }
-};
+});
 
 dom.fileInput.onchange = (e) => {
   if (e.target.files.length) handleUpload(e.target.files, state.currentPath);

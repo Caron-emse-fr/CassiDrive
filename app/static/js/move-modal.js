@@ -41,7 +41,7 @@ export function openMoveDialog(item, onMove) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "move-item";
-      btn.textContent = folderPath ? `📁 /${folderPath}` : "📁 / (CassiDrive)";
+      btn.textContent = folderPath ? `📁 /${folderPath}` : "📁 / (Home)";
       btn.onclick = async () => {
         dom.moveDialog.close();
         await onMove(item.path, folderPath);

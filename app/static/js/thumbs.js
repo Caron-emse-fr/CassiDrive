@@ -86,3 +86,32 @@ export function buildThumb(item, onOpen) {
   thumb.onclick = () => onOpen(item);
   return thumb;
 }
+
+const ARCHIVE_EXTS = new Set([".zip", ".rar", ".7z", ".tar", ".gz", ".bz2", ".xz"]);
+const PRESENTATION_EXTS = new Set([".ppt", ".pptx", ".odp", ".key"]);
+
+export function stripExtension(name = "") {
+  const idx = name.lastIndexOf(".");
+  // Évite de couper les fichiers cachés type ".env" ou ".gitignore"
+  if (idx <= 0) return name;
+  return name.slice(0, idx);
+}
+
+export function getTypeEmoji(item) {
+  if (item.is_dir || item.kind === "folder") return "📁";
+
+  const ext = getExtension(item.name);
+
+  if (item.kind === "video") return "🎥";
+  if (item.kind === "image") return "📷";
+  if (item.kind === "pdf") return "📕";
+  if (item.kind === "presentation" || PRESENTATION_EXTS.has(ext)) return "👩‍🎓";
+  if (item.kind === "document" || item.kind === "text" || [".doc", ".docx", ".odt", ".txt", ".md", ".rtf"].includes(ext)) {
+    return "📘";
+  }
+  if (item.kind === "spreadsheet") return "📊";
+  if (ARCHIVE_EXTS.has(ext)) return "📂⛓️";
+  if (item.kind === "audio") return "🎶";
+
+  return "📄";
+}

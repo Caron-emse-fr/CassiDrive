@@ -11,13 +11,45 @@
 
   <header>
     <div class="brand">
-      <span class="brand-icon" aria-hidden="true">☁️</span>
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M10 4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6z" />
+        </svg>
+      </span>
       <span class="brand-text">CassiDrive</span>
     </div>
-    <nav class="breadcrumbs" id="breadcrumbs"></nav>
-    <button class="btn secondary" id="themeToggle" aria-label="Changer de thème">🌙 Sombre</button>
-    <button class="btn secondary" id="mkdirBtn">📁 + Dossier</button>
-    <label class="btn" for="fileInput">⬆️ + Importer</label>
+
+    <nav class="breadcrumbs" id="breadcrumbs" aria-label="Fil d'Ariane"></nav>
+
+    <button class="btn secondary" id="themeToggle" aria-label="Changer de thème">
+      <span class="btn-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </span>
+      <span>Sombre</span>
+    </button>
+
+    <button class="btn secondary" id="mkdirBtn">
+      <span class="btn-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+          <path d="M12 10v6" />
+          <path d="M9 13h6" />
+        </svg>
+      </span>
+      <span>+ Dossier</span>
+    </button>
+
+    <label class="btn btn-import" for="fileInput">
+      <span class="btn-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19V5" />
+          <path d="m5 12 7-7 7 7" />
+        </svg>
+      </span>
+      <span>+ Importer</span>
+    </label>
     <input type="file" id="fileInput" multiple />
   </header>
 
@@ -28,13 +60,15 @@
   <dialog id="infoDialog">
     <h3>Informations du fichier</h3>
     <dl id="infoList"></dl>
-    <button class="btn secondary" id="closeInfo">Fermer</button>
+    <div class="dialog-actions">
+      <button class="btn secondary" id="closeInfo">Fermer</button>
+    </div>
   </dialog>
 
   <dialog id="mediaDialog" class="media-dialog">
     <div class="media-header">
       <span id="mediaTitle"></span>
-      <button class="btn secondary" id="closeMedia">✕</button>
+      <button class="btn secondary icon-only" id="closeMedia" aria-label="Fermer l'aperçu">✕</button>
     </div>
     <div id="mediaContent" class="media-content"></div>
   </dialog>
@@ -48,6 +82,28 @@
     </div>
   </dialog>
 
-    <script type="module" src="/static/js/main.js"></script>
+    <dialog id="mkdirDialog" class="mkdir-dialog">
+    <h3>Nouveau dossier</h3>
+    <form id="mkdirForm" class="mkdir-form">
+      <label for="mkdirInput" class="muted">Nom du dossier</label>
+      <input id="mkdirInput" type="text" placeholder="Ex. Photos, Factures…" autocomplete="off" required />
+      <div class="dialog-actions">
+        <button type="button" class="btn secondary" id="cancelMkdir">Annuler</button>
+        <button type="submit" class="btn">Créer</button>
+      </div>
+    </form>
+  </dialog>
+
+    <dialog id="deleteDialog" class="delete-dialog">
+    <h3>Confirmer la suppression</h3>
+    <p id="deleteMessage" class="delete-message"></p>
+    <p id="deleteHint" class="muted delete-hint"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn secondary" id="cancelDelete">Annuler</button>
+      <button type="button" class="btn danger" id="confirmDelete">Supprimer</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/static/js/main.js"></script>
 </body>
 </html>

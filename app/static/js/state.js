@@ -6,6 +6,7 @@ export const state = {
   dropzoneDragDepth: 0,
   scrollRafId: null,
   scrollSpeed: 0,
+  pendingDeleteItem: null,
 };
 
 export const dom = {
@@ -27,4 +28,13 @@ export const dom = {
   moveSourceLabel: document.getElementById("moveSourceLabel"),
   moveFolderList: document.getElementById("moveFolderList"),
   cancelMove: document.getElementById("cancelMove"),
+  mkdirDialog: document.getElementById("mkdirDialog"),
+  mkdirForm: document.getElementById("mkdirForm"),
+  mkdirInput: document.getElementById("mkdirInput"),
+  cancelMkdir: document.getElementById("cancelMkdir"),
+  deleteDialog: document.getElementById("deleteDialog"),
+  deleteMessage: document.getElementById("deleteMessage"),
+  deleteHint: document.getElementById("deleteHint"),
+  cancelDelete: document.getElementById("cancelDelete"),
+  confirmDelete: document.getElementById("confirmDelete"),
 };
