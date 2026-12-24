@@ -11,6 +11,7 @@ Mini NAS web auto-hébergé en **FastAPI** et **vanilla JavaScript (ES Modules)*
 * **Affichage tableur interactif** : rendu en grille avec onglets de feuilles, en-têtes de colonnes (`A, B, C…`), numéros de lignes, extraction des styles/couleurs (`.xlsx`, `.xlsm`, `.xls`, `.csv`, `.tsv`) et mise en cache JSON.
 * **Thème clair / sombre** : bascule instantanée persistée dans `localStorage`.
 
+![image](assets/ui-compare.gif)
 ## Structure du projet
 
 ```text
