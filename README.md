@@ -40,6 +40,7 @@ app/
         ├── viewer.js        # Modale média, aperçu PDF et fallback téléchargement
         ├── spreadsheet.js   # Grille tableur interactive avec styles
         └── move-modal.js    # Modale « Déplacer vers… »
+data/                        # Dossier qui contient le contenu du NAS
 compose.yaml                 # Configuration Docker production
 compose-dev.yaml             # Configuration Docker développement (hot-reload)
 ```
