@@ -7,6 +7,7 @@ from fastapi import HTTPException
 
 from config import PREVIEW_CACHE_DIR
 from storage import cache_key
+from observability import PREVIEW_CACHE_EVENTS_TOTAL
 
 
 def _color_to_hex(color) -> str | None:
@@ -33,6 +34,12 @@ def build_spreadsheet_payload(
     ext = target.suffix.lower()
 
     cache_file = _spreadsheet_cache_path(target)
+    if cache_file.exists():
+        PREVIEW_CACHE_EVENTS_TOTAL.labels(kind="spreadsheet", result="hit").inc()
+        return json.loads(cache_file.read_text(encoding="utf-8"))
+    
+    PREVIEW_CACHE_EVENTS_TOTAL.labels(kind="spreadsheet", result="miss").inc()
+
     if cache_file.exists():
         return json.loads(cache_file.read_text(encoding="utf-8"))
 

@@ -7,6 +7,7 @@ from pathlib import Path
 from fastapi import HTTPException
 
 from config import CONVERTIBLE_EXTS, LIBREOFFICE_LOCK, PREVIEW_CACHE_DIR
+from observability import PREVIEW_CACHE_EVENTS_TOTAL
 from storage import cache_key
 
 logger = logging.getLogger("mini-nas.libreoffice")
@@ -39,7 +40,10 @@ def ensure_pdf_preview(target: Path) -> Path:
     out_dir = PREVIEW_CACHE_DIR / key
     cached_pdf = out_dir / f"{target.stem}.pdf"
 
-    if not cached_pdf.exists():
+    if cached_pdf.exists():
+        PREVIEW_CACHE_EVENTS_TOTAL.labels(kind="pdf", result="hit").inc()
+    else:
+        PREVIEW_CACHE_EVENTS_TOTAL.labels(kind="pdf", result="miss").inc()
         with LIBREOFFICE_LOCK:
             if not cached_pdf.exists():
                 out_dir.mkdir(parents=True, exist_ok=True)
@@ -99,7 +103,10 @@ def generate_thumbnail(target: Path) -> Path:
     thumb_dir.mkdir(parents=True, exist_ok=True)
     thumb_png = thumb_dir / "thumb.png"
 
-    if not thumb_png.exists():
+    if thumb_png.exists():
+        PREVIEW_CACHE_EVENTS_TOTAL.labels(kind="thumbnail", result="hit").inc()
+    else:
+        PREVIEW_CACHE_EVENTS_TOTAL.labels(kind="thumbnail", result="miss").inc()
         pdf_path = ensure_pdf_preview(target)
         prefix = thumb_dir / "thumb"
         cmd = [
