@@ -1,2 +1,4 @@
 /data/*
 !/data/PUT_YOUR_FILES_HERE
+logs-json.txt
+/app/__pycache__/

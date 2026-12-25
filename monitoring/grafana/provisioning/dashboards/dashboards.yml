@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: CassiDrive
+    orgId: 1
+    folder: CassiDrive
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
